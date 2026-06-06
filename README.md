@@ -52,9 +52,9 @@ Configure in `database.py`:
 
 ```python
 db_config = {
-    'user': 'money_admin',
-    'password': '12345',
-    'dsn': 'localhost:1521/XEPDB1'
+    'user': 'your_username_here',
+    'password': 'your_password_here',
+    'dsn': 'your_host:your_port/your_service_name'
 }
 ```
 

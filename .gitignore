@@ -27,5 +27,5 @@ MoneyTracker.spec
 .DS_Store
 Thumbs.db
 
-# Local DB config (do NOT commit credentials)
+# Local DB config
 db_config_local.py

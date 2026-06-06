@@ -1,28 +1,19 @@
 import oracledb
-"""
-DB config loader.
-Place your real credentials in `db_config_local.py` (this file is ignored by git).
-Commit only `db_config.example.py` which contains placeholders.
-"""
 
 try:
-    # Local, private config (create this from db_config.example.py and DO NOT commit it)
-    from db_config_local import db_config  # type: ignore
+    from db_config_local import db_config
 except Exception:
-    # Fallback: no credentials configured. db_config will be a dict with None values.
     db_config = {
         'user': None,
         'password': None,
         'dsn': None
     }
 
-
 def _require_config():
     if not db_config or not all(db_config.get(k) for k in ("user", "password", "dsn")):
         raise RuntimeError(
             "Database credentials not configured. Copy db_config.example.py to db_config_local.py and fill in your credentials."
         )
-
 
 def get_db_connection():
     _require_config()

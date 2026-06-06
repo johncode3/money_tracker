@@ -1,6 +1,6 @@
 import sys
 import os
-from PyQt6 import QtWidgets, uic, QtCore, QtGui # <--- Added QtCore
+from PyQt6 import QtWidgets, uic, QtCore, QtGui
 import database
 
 APP_ICON_FILE = "app_icon.ico"
@@ -14,15 +14,13 @@ def resource_path(relative_path: str) -> str:
 class MoneyTracker(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
-        # 1. Load the UI file
+        # Load the UI from the main_window.ui file
         uic.loadUi(resource_path('main_window.ui'), self)
 
-        # Optional window icon (safe fallback if icon file is not present yet).
         icon_path = resource_path(APP_ICON_FILE)
         if os.path.exists(icon_path):
             self.setWindowIcon(QtGui.QIcon(icon_path))
         
-        # Apply global stylesheet to make dialogs more visible
         app = QtWidgets.QApplication.instance()
         app.setStyle("Fusion")
         app_stylesheet = """
@@ -56,10 +54,10 @@ class MoneyTracker(QtWidgets.QMainWindow):
         header.setSectionResizeMode(3, QtWidgets.QHeaderView.ResizeMode.Fixed)
         header.setSectionResizeMode(4, QtWidgets.QHeaderView.ResizeMode.Stretch)
 
-        self.tbl_expenses.setColumnWidth(0, 56)   # ID (hidden from users, kept for update/delete)
-        self.tbl_expenses.setColumnWidth(1, 120)  # Date (small fixed)
-        self.tbl_expenses.setColumnWidth(2, 140)  # Category
-        self.tbl_expenses.setColumnWidth(3, 110)  # Amount
+        self.tbl_expenses.setColumnWidth(0, 56)   
+        self.tbl_expenses.setColumnWidth(1, 120)  
+        self.tbl_expenses.setColumnWidth(2, 140)  
+        self.tbl_expenses.setColumnWidth(3, 110)
         self.tbl_expenses.setColumnHidden(0, True)
         self.tbl_expenses.setAlternatingRowColors(True)
         self.tbl_expenses.verticalHeader().setVisible(False)
@@ -84,7 +82,6 @@ class MoneyTracker(QtWidgets.QMainWindow):
             """
         )
 
-        # Enforce label bold via code because stylesheet/theme can override Designer font weight.
         for name in [
             "lb_date", "lb_category", "lb_amount", "lb_note", "lb_filter_month", "lb_spent"
         ]:
@@ -95,7 +92,6 @@ class MoneyTracker(QtWidgets.QMainWindow):
                 font.setWeight(700)
                 label.setFont(font)
 
-        # 🚀 ADD THIS: Fill the categories!
         self.combo_category.addItems(["Food", "Drink", "Transport", "Sport", "Shopping", "Other"])
         self.category_colors = {
             "Food": "#ecfeff",
@@ -133,11 +129,9 @@ class MoneyTracker(QtWidgets.QMainWindow):
         current_month_name = QtCore.QDate.currentDate().toString("MMMM")
         self.combo_filter_month.setCurrentText(current_month_name)
 
-        # 2. Set Default Date to Today (FIXED LOGIC)
         self.date_input.setDateTime(QtCore.QDateTime.currentDateTime())
         self.date_input.setDisplayFormat("dd/MM/yy")
 
-        # 3. Connect Buttons to Functions
         self.btn_add.clicked.connect(self.handle_add_expense)
         self.btn_update.clicked.connect(self.handle_update_expense)
         self.btn_delete.clicked.connect(self.handle_delete_expense)
@@ -145,7 +139,6 @@ class MoneyTracker(QtWidgets.QMainWindow):
         self.combo_filter_month.currentTextChanged.connect(self.apply_month_filter)
         self.tbl_expenses.itemSelectionChanged.connect(self.load_selected_expense_to_inputs)
 
-        # 4. Load Expenses into Table
         self.all_expenses = []
         self.sort_column = 1
         self.sort_ascending = False
@@ -350,7 +343,7 @@ class MoneyTracker(QtWidgets.QMainWindow):
         # Grab Data from UI
         date = self.date_input.date().toString("yyyy-MM-dd")
         category = self.combo_category.currentText()
-        amount = self.line_amount.text() # Using .text() for QLineEdit
+        amount = self.line_amount.text()
         note = self.line_note.text()
         self.statusBar().showMessage("Adding expense...", 2000)
 
@@ -380,7 +373,6 @@ class MoneyTracker(QtWidgets.QMainWindow):
 
         expense_id = self.tbl_expenses.item(current_row, 0).text()
         
-        # Confirm before delete
         reply = QtWidgets.QMessageBox.question(
             self,
             "Confirm Delete",
@@ -427,7 +419,6 @@ class MoneyTracker(QtWidgets.QMainWindow):
     def clear_inputs(self):
         self.line_amount.clear()
         self.line_note.clear()
-        # FIXED LOGIC
         self.date_input.setDateTime(QtCore.QDateTime.currentDateTime())
         
 if __name__ == "__main__":

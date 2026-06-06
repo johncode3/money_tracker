@@ -42,7 +42,6 @@ INSERT INTO expenses (expense_date, category, amount, note) VALUES (TO_DATE('202
 
 INSERT INTO expenses (expense_date, category, amount, note) VALUES (TO_DATE('2026-03-25', 'YYYY-MM-DD'), 'Food', 2.0, 'Coffee + Burger');
 
--- After pasting all inserts, run:
 COMMIT;
 
 -- Verify data loaded:
